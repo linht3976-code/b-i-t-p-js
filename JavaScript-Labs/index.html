@@ -1,1 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio JavaScript Labs - Trần Kiều Linh</title>
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --accent: #00a896;
+            --bg: #f4f7f9;
+            --card: #ffffff;
+            --text: #2d3748;
+            --muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), #1e6091);
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .profile-box {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255,255,255,0.85);
+            background-color: #fff;
+        }
+        .profile-info { text-align: left; }
+        .profile-info h1 { font-size: 1.8rem; margin-bottom: 6px; }
+        .profile-info p { font-size: 0.98rem; opacity: 0.95; margin-bottom: 4px; }
+        .github-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background-color: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+        }
+        .github-btn:hover { opacity: 0.9; }
+        main {
+            max-width: 960px;
+            margin: -20px auto 40px;
+            padding: 0 16px;
+        }
+        section {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 26px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        h2 {
+            color: var(--primary);
+            border-left: 4px solid var(--accent);
+            padding-left: 12px;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 12px 14px;
+            text-align: left;
+        }
+        th { background-color: #f8fafc; color: var(--primary); }
+        .lab-links a {
+            display: inline-block;
+            margin: 3px 6px 3px 0;
+            padding: 5px 10px;
+            background: #e6f4f1;
+            color: #0b6e62;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+        .lab-links a:hover { background: var(--accent); color: #fff; }
+        .skill-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .skill-card h3 { color: #1e293b; font-size: 1.08rem; margin-bottom: 6px; }
+        .eval-box {
+            background: #f0f9ff;
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        @media (max-width: 600px) {
+            .profile-info { text-align: center; }
+        }
+    </style>
+</head>
+<body>
 
+<header>
+    <div class="profile-box">
+        <!-- Bạn có thể thay ảnh đại diện bằng file ảnh cá nhân đặt trong thư mục này -->
+        <img src="https://ui-avatars.com/api/?name=Tran+Kieu+Linh&background=00a896&color=fff&size=200" alt="Ảnh đại diện Trần Kiều Linh" class="avatar">
+        <div class="profile-info">
+            <h1>Trần Kiều Linh</h1>
+            <p><strong>Mã số sinh viên:</strong> 35253020071</p>
+            <p><strong>Lớp học phần:</strong> 26C3INF50902701 – Phát triển ứng dụng Thương mại điện tử</p>
+            <a href="https://github.com/linht3976-code" target="_blank" class="github-btn">GitHub Cá Nhân (@linht3976-code)</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section>
+        <h2>1. Giới thiệu bài thực hành</h2>
+        <p>
+            Trong phát triển ứng dụng web hiện đại, nếu HTML đóng vai trò xây dựng khung nội dung và CSS đảm nhiệm phần trình bày giao diện, thì <strong>JavaScript</strong> chính là ngôn ngữ cốt lõi mang lại sự sống động và khả năng tương tác hai chiều với người dùng. Chuỗi bài thực hành Chương 4 gồm 03 bài Lab (Lab 08, Lab 09 và Lab 10) được thực hiện nhằm giúp sinh viên nắm vững từ nền tảng cú pháp JavaScript thuần, kỹ thuật truy xuất và thao tác cây DOM, xử lý sự kiện người dùng cho đến việc ứng dụng thư viện jQuery để tối ưu hiệu ứng giao diện và trao đổi dữ liệu bất đồng bộ.
+        </p>
+    </section>
+
+    <section>
+        <h2>2. Danh sách và liên kết đến các bài Lab</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 14%;">Bài Lab</th>
+                    <th style="width: 32%;">Nội dung chính</th>
+                    <th>Liên kết truy cập các bài thực hành</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Lab 08</strong></td>
+                    <td>JavaScript 1: Language Foundations</td>
+                    <td class="lab-links">
+                        <a href="Lab08/lab08-walkthrough01.html" target="_blank">Ex 8.1</a>
+                        <a href="Lab08/lab08-walkthrough02.html" target="_blank">Ex 8.2</a>
+                        <a href="Lab08/lab08-walkthrough06.html" target="_blank">Ex 8.6</a>
+                        <a href="Lab08/lab08-walkthrough07.html" target="_blank">Ex 8.7</a>
+                        <a href="Lab08/lab08-walkthrough08.html" target="_blank">Ex 8.8</a>
+                        <a href="Lab08/lab08-walkthrough11.html" target="_blank">Ex 8.11</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Lab 09</strong></td>
+                    <td>JavaScript 2: DOM and Events</td>
+                    <td class="lab-links">
+                        <a href="Lab09/lab09-walkthrough01.html" target="_blank">Ex 9.1</a>
+                        <a href="Lab09/lab09-walkthrough02.html" target="_blank">Ex 9.2</a>
+                        <a href="Lab09/lab09-walkthrough04.html" target="_blank">Ex 9.4</a>
+                        <a href="Lab09/lab09-walkthrough05.html" target="_blank">Ex 9.5</a>
+                        <a href="Lab09/lab09-walkthrough08.html" target="_blank">Ex 9.8 (Form)</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Lab 10</strong></td>
+                    <td>JavaScript 3: jQuery</td>
+                    <td class="lab-links">
+                        <a href="Lab10/lab10-walkthrough01.html" target="_blank">Ex 10.1–10.2</a>
+                        <a href="Lab10/lab10-walkthrough03.html" target="_blank">Ex 10.3</a>
+                        <a href="Lab10/lab10-walkthrough04.html" target="_blank">Ex 10.4</a>
+                        <a href="Lab10/lab10-walkthrough05.html" target="_blank">Ex 10.5</a>
+                        <a href="Lab10/lab10-walkthrough06.html" target="_blank">Ex 10.6</a>
+                        <a href="Lab10/lab10-walkthrough07.html" target="_blank">Ex 10.7</a>
+                        <a href="Lab10/lab10-walkthrough08.html" target="_blank">Ex 10.8</a>
+                        <a href="Lab10/lab10-walkthrough09.html" target="_blank">Ex 10.9</a>
+                        <a href="Lab10/lab10-walkthrough10.html" target="_blank">Ex 10.10 (jqXHR)</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>3. Những kiến thức và kỹ năng đã học được</h2>
+        <div class="skill-card">
+            <h3>Lab 08 – JavaScript 1: Language Foundations</h3>
+            <p>Em đã nắm được cách nhúng mã JavaScript trực tiếp lẫn tách tệp ngoài, cách khai báo biến, sử dụng hàm và các cấu trúc rẽ nhánh, vòng lặp để tự động hóa việc xuất dữ liệu ra giao diện. Bên cạnh đó, em biết cách xử lý chuỗi với String, định dạng thời gian thực bằng Date, tính toán qua Math, tổ chức danh sách bằng Array và Object, đồng thời thành thạo việc sử dụng Browser Console để kiểm tra và gỡ lỗi mã nguồn.</p>
+        </div>
+        <div class="skill-card">
+            <h3>Lab 09 – JavaScript 2: DOM and Events</h3>
+            <p>Qua bài thực hành này, em hiểu rõ cấu trúc cây DOM và cách truy xuất chính xác các phần tử HTML thông qua ID, lớp CSS hay bộ chọn truy vấn để thay đổi nội dung, thuộc tính cũng như tạo mới thẻ HTML động. Em cũng biết cách gắn các trình lắng nghe sự kiện như click, di chuột và đặc biệt là xây dựng cơ chế kiểm tra tính hợp lệ của dữ liệu biểu mẫu trước khi gửi đi.</p>
+        </div>
+        <div class="skill-card">
+            <h3>Lab 10 – JavaScript 3: jQuery</h3>
+            <p>Em đã biết cách tích hợp thư viện jQuery qua CDN kèm tệp dự phòng cục bộ và tận dụng cú pháp ngắn gọn của hàm chọn để thao tác hàng loạt phần tử thông qua các bộ chọn cơ bản lẫn nâng cao. Ngoài việc gom nhóm sự kiện chuột và tạo các hiệu ứng chuyển cảnh mượt mà như fade, slide, khung phóng to ảnh và chuỗi chuyển động animate, em còn thực hành gửi yêu cầu GET bất đồng bộ và kiểm soát trạng thái phản hồi dữ liệu JSON qua đối tượng jqXHR.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Tự đánh giá sau khi hoàn thành</h2>
+        <div class="eval-box">
+            <p>
+                Hoàn thành trọn vẹn ba bài Lab giúp em hệ thống hóa tư duy lập trình phía giao diện từ nền tảng JavaScript thuần đến thư viện jQuery. Trong quá trình thực hành, Lab 09 về thao tác DOM và kiểm tra dữ liệu biểu mẫu mang lại nhiều ứng dụng thực tiễn nhất, trong khi phần xử lý bất đồng bộ với jqXHR ở Lab 10 đòi hỏi sự cẩn trọng cao khi kiểm soát các trạng thái phản hồi và lỗi kết nối. Những kiến thức này có thể áp dụng trực tiếp vào việc xây dựng website thương mại điện tử như kiểm tra thông tin đăng ký tài khoản, cập nhật số lượng và tổng tiền giỏ hàng tức thì, tạo khung xem trước ảnh sản phẩm khi di chuột hay tải danh sách mặt hàng động mà không cần tải lại trang. Thời gian tới, em cần rèn luyện thêm kỹ năng tổ chức mã nguồn sạch và làm quen với các chuẩn JavaScript hiện đại (ES6+) để tối ưu hiệu năng ứng dụng web.
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    &copy; 2026 Trần Kiều Linh – MSSV: 35253020071 | Học phần Phát triển ứng dụng Thương mại điện tử (UEH)
+</footer>
+
+</body>
+</html>
